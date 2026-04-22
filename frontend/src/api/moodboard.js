@@ -9,7 +9,7 @@ export function getBoardItems(token) {
   });
 }
 
-export function createBoardItem(item, token) {
+export function uploadBoardImage(item, token) {
   return axios.post(API + "/", item, {
     headers: { auth: token },
   });

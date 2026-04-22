@@ -10,7 +10,7 @@ function token() {
 export const getEntries = () =>
   axios.get(API, { headers: { auth: token() } });
 
-export const createEntry = (data, userToken = token()) =>
+export const saveEntry = (data, userToken = token()) =>
   axios.post(API, data, { headers: { auth: userToken } });
 
 export function getEntryById(id) {

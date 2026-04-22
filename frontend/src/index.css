@@ -1,17 +1,319 @@
-/* RESET BASIC STYLES */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: system-ui, sans-serif;
+/* ================================
+   Tailwind Base Layers
+================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ================================
+   Root Theme Variables
+================================ */
+:root {
+
+  /* Core Colors */
+  --bg-primary: #0f111a;
+  --bg-secondary: #181c2b;
+  --bg-tertiary: #23264a;
+
+  /* Glass */
+  --bg-glass: rgba(30, 32, 47, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(255, 255, 255, 0.16);
+
+  /* Accent */
+  --accent-primary: #818cf8;
+  --accent-secondary: #f472b6;
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Shadow */
+  --shadow-glass:
+    0 8px 32px rgba(0,0,0,0.35),
+    inset 0 0 0 0.5px rgba(255,255,255,0.05);
+
+  /* Blur */
+  --blur-glass: 16px;
+
+  /* Radius */
+  --radius-glass: 16px;
+
 }
 
-body {
-  background-color: #f5f7fa;
-  color: #1a1a1a;
-  min-height: 100vh;
+
+/* ================================
+   Base Reset & Defaults
+================================ */
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+
+    margin: 0;
+
+    font-family:
+      'Inter',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+
+    color: var(--text-primary);
+
+    background:
+      linear-gradient(
+        120deg,
+        var(--bg-secondary) 0%,
+        var(--bg-tertiary) 50%,
+        var(--bg-secondary) 100%
+      ) fixed;
+
+    min-height: 100vh;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+
+    overflow-x: hidden;
+  }
+
 }
 
-#root {
-  width: 100%;
+
+/* ================================
+   Animated Aura Background
+================================ */
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: -1;
+
+  background:
+
+    radial-gradient(
+      ellipse at 60% 10%,
+      rgba(129,140,248,0.35),
+      transparent 60%
+    ),
+
+    radial-gradient(
+      ellipse at 20% 80%,
+      rgba(244,114,182,0.35),
+      transparent 70%
+    );
+
+  opacity: 0.22;
+
+  animation: auraMove 20s ease-in-out infinite alternate;
+
+  will-change: background-position;
+
+}
+
+
+/* GPU Optimized Animation */
+@keyframes auraMove {
+
+  0% {
+    background-position: 60% 10%, 20% 80%;
+  }
+
+  100% {
+    background-position: 72% 24%, 12% 90%;
+  }
+
+}
+
+
+/* ================================
+   Typography System
+================================ */
+@layer base {
+
+  h1, h2, h3, h4, h5, h6 {
+
+    font-family:
+      'Outfit',
+      system-ui,
+      sans-serif;
+
+    letter-spacing: -0.02em;
+
+  }
+
+}
+
+
+/* ================================
+   Glassmorphism Components
+================================ */
+@layer components {
+
+  .glass {
+
+    background: var(--bg-glass);
+
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+
+    border: 1px solid var(--glass-border);
+
+    box-shadow: var(--shadow-glass);
+
+    border-radius: var(--radius-glass);
+
+    transition:
+      border 0.3s ease,
+      transform 0.3s ease,
+      background 0.3s ease;
+
+    will-change: transform;
+
+  }
+
+  .glass-hover:hover {
+
+    border: 1px solid var(--glass-border-hover);
+
+    transform: translateY(-3px);
+
+    background: rgba(30,32,47,0.78);
+
+  }
+
+}
+
+
+/* ================================
+   Gradient Text Utility
+================================ */
+@layer utilities {
+
+  .text-gradient {
+
+    background:
+      linear-gradient(
+        135deg,
+        var(--accent-primary),
+        var(--accent-secondary)
+      );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+  }
+
+}
+
+
+/* ================================
+   Scrollbar Styling
+================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+
+  background: rgba(255,255,255,0.12);
+
+  border-radius: 10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+
+/* ================================
+   Text Selection Styling
+================================ */
+::selection {
+
+  background: var(--accent-primary);
+
+  color: white;
+
+}
+
+
+/* ================================
+   Focus Accessibility
+================================ */
+:focus-visible {
+
+  outline: 2px solid var(--accent-primary);
+
+  outline-offset: 2px;
+
+}
+
+
+/* ================================
+   Performance Optimized Blur Layer
+================================ */
+.glass::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255,255,255,0.05),
+      transparent
+    );
+
+}
+
+
+/* ================================
+   Reduce Motion Support
+================================ */
+@media (prefers-reduced-motion: reduce) {
+
+  body::before {
+    animation: none;
+  }
+
+  .glass-hover:hover {
+    transform: none;
+  }
+
 }

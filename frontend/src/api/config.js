@@ -1,1 +1,1 @@
-export const API_BASE = "https://myjournal-pnlm.onrender.com";
+export const API_BASE = "http://localhost:8000";
